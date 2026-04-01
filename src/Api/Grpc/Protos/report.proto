@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+option csharp_namespace = "Api.Grpc.Protos";
+
+package report;
+
+import "google/protobuf/timestamp.proto";
+
+service ReportService {
+    rpc CreateReport (CreateReportRequest) returns (CreateReportResponse);
+    rpc GetReportResult (GetReportResultRequest) returns (GetReportResultResponse);
+}
+
+message CreateReportRequest {
+    int32 product_id = 1;
+    int32 order_id = 2;
+    google.protobuf.Timestamp period_from = 3;
+    google.protobuf.Timestamp period_to = 4;
+}
+
+message CreateReportResponse {
+    string request_id = 1;
+    ReportStatus status = 2;
+    string message = 3;
+}
+
+message GetReportResultRequest {
+    string request_id = 1;
+}
+
+message GetReportResultResponse {
+    ReportStatus status = 1;
+    double ratio = 2;
+    int32 payment_count = 3;
+    string error_message = 4;
+    google.protobuf.Timestamp processed_at = 5;
+}
+
+enum ReportStatus {
+    PENDING = 0;
+    PROCESSING = 1;
+    COMPLETED = 2;
+    FAILED = 3;
+}
